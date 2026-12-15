@@ -43,7 +43,7 @@ for (const button of document.querySelectorAll('.zoom, [data-film]')) {
     if (film) {
       media.controls = media.playsInline = true
       media.poster = button.firstElementChild.src
-      media.src = 'media/' + film + '.mp4'
+      media.src = button.dataset.filmSrc || 'media/' + film + '.mp4'
       media.setAttribute('aria-label', button.getAttribute('aria-label'))
     } else {
       media.onclick = () => media.classList.toggle('large')
